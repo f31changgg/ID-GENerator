@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software ID Generator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 350px;
+            text-align: center;
+        }
+        h2 { color: #1a73e8; margin-bottom: 1.5rem; }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        button:hover { background-color: #1557b0; }
+        .hidden { display: none; }
+        
+        /* ID Card Styling */
+        #idCard {
+            border: 2px dashed #1a73e8;
+            padding: 15px;
+            margin-top: 20px;
+            background: #f8fbff;
+            border-radius: 8px;
+        }
+        .id-number {
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #d93025;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Registration Section -->
+    <div id="regSection">
+        <h2>Create Account</h2>
+        <input type="text" id="regName" placeholder="Full Name" required>
+        <input type="email" id="regEmail" placeholder="Email Address" required>
+        <input type="password" id="regPass" placeholder="Password" required>
+        <button onclick="registerUser()">Register & Generate ID</button>
+    </div>
+
+    <!-- Dashboard Section -->
+    <div id="dashSection" class="hidden">
+        <h2>Software Access ID</h2>
+        <div id="idCard">
+            <p>Welcome, <span id="displayName" style="font-weight:bold;"></span>!</p>
+            <p>Your Unique Software ID:</p>
+            <div class="id-number" id="displayID"></div>
+        </div>
+        <br>
+        <button onclick="logout()" style="background-color: #5f6368;">Create New Account</button>
+    </div>
+</div>
+
+<script>
+    function registerUser() {
+        const name = document.getElementById('regName').value;
+        const email = document.getElementById('regEmail').value;
+        const pass = document.getElementById('regPass').value;
+
+        if(!name || !email || !pass) {
+            alert("Please fill in all fields");
+            return;
+        }
+
+        // Generate a random ID (e.g., SW-XXXX-XXXX)
+        const randomID = "SW-" + Math.floor(Math.random() * 9000 + 1000) + "-" + Math.floor(Math.random() * 9000 + 1000);
+
+        // Store in LocalStorage
+        const userData = {
+            name: name,
+            email: email,
+            softwareID: randomID
+        };
+        localStorage.setItem(email, JSON.stringify(userData));
+
+        // Display the ID
+        showDashboard(userData);
+    }
+
+    function showDashboard(user) {
+        document.getElementById('regSection').classList.add('hidden');
+        document.getElementById('dashSection').classList.remove('hidden');
+        
+        document.getElementById('displayName').innerText = user.name;
+        document.getElementById('displayID').innerText = user.softwareID;
+    }
+
+    function logout() {
+        document.getElementById('regSection').classList.remove('hidden');
+        document.getElementById('dashSection').classList.add('hidden');
+        document.getElementById('regName').value = '';
+        document.getElementById('regEmail').value = '';
+        document.getElementById('regPass').value = '';
+    }
+</script>
+
+</body>
+</html>
